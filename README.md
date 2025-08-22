@@ -11,9 +11,9 @@ Bash scripts to allow traffic **only from Cloudflare** by updating Fail2ban and 
   Fetches Cloudflare IPv4 ranges, denies all traffic on port 80/443, and allows only Cloudflare IPs on port 80 (443 is blocked by default).
 
 ## Requirements
-- Linux with `bash`
-- `curl`
-- `sudo` privileges
+- Linux with bash
+- curl
+- sudo privileges
 - Fail2ban (for whitelist script)
 - UFW (for firewall script)
 
