@@ -12,14 +12,15 @@ if [ -z "$ips" ]; then
 fi
 
 echo "🛡️  Aggiornando il firewall UFW..."
-echo "⛔ Bloccando tutto il traffico sulla porta 80..."
-sudo ufw deny to any port 80
 
 echo "✅ Consentendo solo gli IP Cloudflare sulla porta 80..."
 while IFS= read -r ip; do
     echo "→ Consentito: $ip"
     sudo ufw allow from "$ip" to any port 80
 done <<< "$ips"
+
+echo "⛔ Bloccando tutto il traffico sulla porta 80..."
+sudo ufw deny to any port 80
 
 echo "⛔ Bloccando tutto il traffico sulla porta 443..."
 sudo ufw deny to any port 443
